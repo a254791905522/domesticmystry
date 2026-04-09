@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domestic Mystery: Hidden Object — Puzzle Game for iPhone &amp; iPad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1c1612;
+            background-image:
+                radial-gradient(ellipse 120% 70% at 50% -10%, rgba(196, 163, 90, 0.18), transparent 50%),
+                radial-gradient(ellipse 80% 50% at 100% 60%, rgba(90, 60, 45, 0.35), transparent 45%),
+                radial-gradient(ellipse 70% 40% at 0% 80%, rgba(61, 48, 40, 0.5), transparent 40%),
+                linear-gradient(175deg, #14100d 0%, #221c17 45%, #1c1612 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 28px 20px;
+            position: relative;
+            overflow-x: hidden;
+            color: #e8dfd4;
+        }
+
+        .lamp-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 55% 40% at 50% 18%, rgba(255, 220, 160, 0.09) 0%, transparent 55%),
+                radial-gradient(circle at 50% 100%, rgba(80, 55, 40, 0.25) 0%, transparent 50%);
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            background: linear-gradient(165deg, rgba(42, 36, 30, 0.92) 0%, rgba(28, 24, 20, 0.96) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(196, 163, 90, 0.28);
+            box-shadow:
+                0 0 0 1px rgba(255, 245, 230, 0.06) inset,
+                0 32px 64px rgba(0, 0, 0, 0.55),
+                0 0 100px rgba(90, 60, 40, 0.15);
+            max-width: 600px;
+            width: 100%;
+            padding: 42px 36px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ornament {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            line-height: 1;
+            background: linear-gradient(145deg, rgba(196, 163, 90, 0.2) 0%, rgba(90, 60, 45, 0.35) 100%);
+            border: 1px solid rgba(196, 163, 90, 0.4);
+            border-radius: 50%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.95rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+            line-height: 1.2;
+            color: #faf6f0;
+        }
+
+        h1 .line {
+            display: block;
+            font-size: 0.72em;
+            font-weight: 600;
+            font-style: italic;
+            color: #c4a35a;
+            margin-top: 4px;
+            letter-spacing: 0.06em;
+        }
+
+        .subtitle {
+            color: #a89888;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+            letter-spacing: 0.03em;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .badge {
+            background: rgba(196, 163, 90, 0.12);
+            border: 1px solid rgba(196, 163, 90, 0.35);
+            color: #d4c4a8;
+            padding: 7px 13px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .description {
+            text-align: left;
+            color: #b8a99a;
+            line-height: 1.85;
+            font-size: 0.98rem;
+            margin-bottom: 24px;
+        }
+
+        .description strong {
+            color: #ebe4da;
+            font-weight: 700;
+        }
+
+        .scene-box {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            border-left: 3px solid #c4a35a;
+            padding: 20px 22px;
+            margin-bottom: 24px;
+        }
+
+        .scene-box h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #c4a35a;
+            margin-bottom: 12px;
+        }
+
+        .scene-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .scene-box li {
+            color: #b8a99a;
+            padding: 6px 0 6px 22px;
+            position: relative;
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        .scene-box li::before {
+            content: "◇";
+            position: absolute;
+            left: 0;
+            color: #8b7355;
+            font-size: 0.65em;
+            top: 0.65em;
+        }
+
+        .features {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .features h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #d4c4a8;
+            margin-bottom: 14px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            color: #b8a99a;
+            padding: 8px 0 8px 26px;
+            position: relative;
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+
+        .features li::before {
+            content: "·";
+            position: absolute;
+            left: 6px;
+            color: #c4a35a;
+            font-weight: 700;
+            font-size: 1.4em;
+            line-height: 1;
+            top: 0.35em;
+        }
+
+        .app-store-button {
+            display: inline-block;
+            background: linear-gradient(145deg, #8b6914 0%, #6b4f0e 100%);
+            color: #faf6f0;
+            padding: 15px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(196, 163, 90, 0.5);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .app-store-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(196, 163, 90, 0.2);
+            font-size: 0.84rem;
+            color: #7a6c5e;
+            font-weight: 600;
+        }
+
+        .footer a {
+            color: #c4a35a;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+            color: #dcc896;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.62rem; }
+            .container { padding: 32px 22px; }
+            .ornament { width: 76px; height: 76px; font-size: 36px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="lamp-glow" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="ornament" role="img" aria-label="Magnifying glass">🔍</div>
+        <h1>Domestic Mystery<span class="line">Hidden Object</span></h1>
+        <p class="subtitle">Relaxing scenes · Timed challenges · Observation puzzles</p>
+
+        <div class="badges">
+            <span class="badge">Free</span>
+            <span class="badge">Puzzle</span>
+            <span class="badge">iPhone &amp; iPad</span>
+            <span class="badge">4+</span>
+        </div>
+
+        <div class="description">
+            <p>Step into <strong>beautifully illustrated home scenes</strong> where every corner hides a clue. <strong>Domestic Mystery: Hidden Object</strong> is a calm but focused puzzle game: find every listed object before the clock runs out. Warm interiors, careful artwork, and a steady pulse of time keep each level both peaceful and exciting.</p>
+        </div>
+
+        <div class="scene-box">
+            <h3>How it plays</h3>
+            <ul>
+                <li>Each level shows a detailed domestic scene packed with items.</li>
+                <li>Find all required objects from the list before time expires.</li>
+                <li>Use hints when you are stuck—then keep scanning until nothing is missed.</li>
+                <li>Beat the timer and train your eye for the next room.</li>
+            </ul>
+        </div>
+
+        <div class="features">
+            <h3>Included in the game</h3>
+            <ul>
+                <li><strong>20 unique hidden-object levels</strong> with varied rooms and moods.</li>
+                <li><strong>High-quality, detailed art</strong> built for close looking.</li>
+                <li><strong>Two-minute timer</strong> per level for a light challenge.</li>
+                <li><strong>Hint system</strong> to nudge you without spoiling the search.</li>
+                <li><strong>Smooth, intuitive controls</strong> on phone and tablet.</li>
+                <li><strong>Game Center</strong> support including leaderboards.</li>
+                <li>Suitable for <strong>all ages</strong> who enjoy casual puzzles and attention games.</li>
+            </ul>
+        </div>
+
+        <a href="https://apps.apple.com/us/app/domestic-mystery-hidden-object/id1044585690?uo=4" class="app-store-button" target="_blank" rel="noopener noreferrer">
+            Download on the App Store
+        </a>
+
+        <div class="footer">
+            <a href="privacy.html">Privacy Policy</a> · Domestic Mystery: Hidden Object
+        </div>
+    </div>
+</body>
+
+</html>
